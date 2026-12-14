@@ -1,0 +1,21 @@
+Kit étudiant MarchéPéi
+======================
+
+app/        l'application de la boutique (ne pas la modifier)
+  app.py                  code de la boutique (Flask)
+  schema.sql              création des tables
+  generer_catalogue.py    génère les 60 000 produits (sortie SQL)
+  requirements.txt        dépendances Python
+  Dockerfile              image de conteneur (utilisée au TP3)
+scripts/    outils de déploiement et de mesure
+  installer_base.sh       installe MariaDB, crée la base et le catalogue
+  installer_app.sh        installe l'application en service systemd
+  probe.sh                sonde de disponibilité (mesure la durée de panne)
+  ecrivain.sh             une commande par seconde (mesure la perte de données)
+  mesurer_rpo.sh          compare les commandes émises et celles qui subsistent
+  charge.sh               paliers de charge ApacheBench (CSV)
+  sauvegarde_base.sh      sauvegarde de la base vers restic
+  restaurer_base.sh       restauration de la dernière sauvegarde
+
+Copie sur une machine Debian : scp -r kit-etudiant admin@<ip>:~/
+Rendre les scripts exécutables si besoin : chmod +x scripts/*.sh
